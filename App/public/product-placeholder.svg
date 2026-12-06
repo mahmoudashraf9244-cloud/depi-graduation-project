@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Product image unavailable</title>
+  <desc id="desc">A neutral placeholder illustration for a product without an image.</desc>
+  <rect width="800" height="800" fill="#eef3f6"/>
+  <rect x="150" y="180" width="500" height="390" rx="28" fill="#d7e3e8"/>
+  <circle cx="300" cy="320" r="52" fill="#9bb4be"/>
+  <path d="M190 510l130-132 92 92 63-64 135 104H190z" fill="#7d9da8"/>
+  <text x="400" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#42616b">Product image unavailable</text>
+</svg>

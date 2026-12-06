@@ -1,0 +1,23 @@
+:root {
+  --page: #FAF6F0;
+  --surface: #FFFFFF;
+  --raised: #FFFFFF;
+  --primary: #12402F;
+  --tint: #E4EDE3;
+  --text: #10231C;
+  --muted: #5C6B63;
+  --line: #E8E2D8;
+  --accent: #12402F;
+}
+
+:root[data-theme='dark'] {
+  --page: #111714;
+  --surface: #18201C;
+  --raised: #202A25;
+  --primary: #8FBF9F;
+  --tint: #202A25;
+  --text: #ECE8DF;
+  --muted: #A9B3AB;
+  --line: #2D3831;
+  --accent: #8FBF9F;
+}

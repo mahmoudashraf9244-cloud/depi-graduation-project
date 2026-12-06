@@ -1,0 +1,34 @@
+.home-hero { position: relative; min-height: 420px; margin: 2rem 0 3rem; padding: clamp(2rem, 6vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 2rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--page); color: var(--text); }
+.home-hero__content { max-width: 660px; position: relative; z-index: 1; }
+.home-hero h1 { max-width: 650px; margin: .5rem 0 1rem; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.05; }
+.home-hero p:not(.eyebrow) { max-width: 560px; color: var(--muted); font-size: 1.08rem; }
+.home-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.home-hero__visual { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .38; pointer-events: none; }
+.home-hero__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 4rem; }
+.promo-card { min-height: 180px; padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .2s ease, border-color .2s ease; }
+.promo-card:hover, .promo-card:focus-within { transform: translateY(-2px); border-color: var(--accent); }
+.promo-card--accent { color: var(--text); background: var(--surface); border-inline-start: 4px solid var(--accent); }
+.promo-card--deals { position: relative; overflow: hidden; background: var(--surface); color: var(--text); border-color: var(--accent); }
+.promo-card--deals::before { content: ''; position: absolute; inset: 0; background: url('/banners/nova-space-deals.png') center / cover; opacity: .1; pointer-events: none; }
+.promo-card--deals > * { position: relative; z-index: 1; }
+.promo-card h2 { margin: .55rem 0 .75rem; font-size: 1.35rem; }
+.promo-card p { color: var(--muted); }
+.promo-card a { color: inherit; font-weight: 800; text-decoration: none; }
+.promo-card__label, .eyebrow { color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.home-hero__actions .button--primary { transition: transform .2s ease, background-color .2s ease; }
+.home-hero__actions .button--primary:hover { transform: translateY(-2px); background: var(--primary); }
+.home-section { margin-bottom: 4rem; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.section-heading h2 { margin: .25rem 0 0; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.section-heading > a { color: var(--accent); font-weight: 800; text-decoration: none; }
+.state-message { padding: 1.5rem; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); background: var(--surface); }
+@media (max-width: 800px) { .home-hero__visual { width: 180px; } .promo-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .home-hero { min-height: 0; padding: 2rem 1.5rem; } .home-hero__visual { display: none; } .section-heading { align-items: start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .promo-card { transition: none; } }
+
+/* Final hero composition: readable copy over a visible product image. */
+main.home-page .home-hero__visual { position: static; width: min(42vw, 390px); height: auto; aspect-ratio: 1.65; opacity: .38; border: 1px solid var(--line); border-radius: 12px; transform: rotate(1deg); }
+main.home-page .home-hero__content { max-width: 660px; padding: 0; border: 0; background: transparent; }
+main.home-page .home-hero__actions .button--primary { color: var(--page); background: var(--accent); }
+main.home-page .home-hero__actions .button--primary:hover { color: var(--page); background: var(--accent); transform: none; }

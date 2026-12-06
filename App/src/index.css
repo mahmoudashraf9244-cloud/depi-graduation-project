@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: Inter, 'IBM Plex Sans Arabic', sans-serif;
+  color: var(--text);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html { scroll-behavior: smooth; }
+html[dir='rtl'] body { font-family: 'IBM Plex Sans Arabic', Inter, sans-serif; }
+h1, h2, h3, .brand span, .site-footer__brand span { font-family: 'DM Serif Display', 'Noto Naskh Arabic', serif; font-weight: 400; }
+::selection { background: var(--accent); color: #fff; }
+:root[data-theme='dark'] { color: var(--text); background: var(--page); }
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; color: var(--text); background: var(--page); transition: background .2s ease, color .2s ease; }
+#root { min-height: 100svh; }
