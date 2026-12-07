@@ -5,12 +5,13 @@ export type OrderStatus =
   | 'Delivered'
   | 'Cancelled'
 
+// field names must match Server/src/models/Order.ts's orderItemSchema
 export type OrderItem = {
   productId: string
-  productName: string
-  sku: string
+  nameSnapshot: string
   quantity: number
   unitPrice: number
+  lineTotal: number
 }
 
 export type ShippingAddress = {

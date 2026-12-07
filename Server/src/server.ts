@@ -10,8 +10,22 @@ import { loginRateLimiter } from './middleware/rateLimiters.js'
 
 const app = express()
 const port = Number(process.env.PORT ?? 5000)
+const configuredFrontendOrigin = process.env.FRONTEND_ORIGIN ?? 'http://localhost:5173'
+const allowedFrontendOrigins = new Set([
+  configuredFrontendOrigin,
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+])
 
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:5173' }))
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedFrontendOrigins.has(origin)) {
+      callback(null, true)
+      return
+    }
+    callback(new Error('Origin is not allowed by Nova Space API CORS policy'))
+  },
+}))
 app.use(express.json())
 
 app.get('/api/health', (_request, response) => {

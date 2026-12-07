@@ -28,3 +28,18 @@ export async function archiveProduct(request: AuthenticatedRequest, response: Re
   if (!product) { response.status(404).json({ message: 'Product not found' }); return }
   response.json({ data: product })
 }
+
+export async function listAdminProducts(_request: AuthenticatedRequest, response: Response) {
+  const products = await Product.find().sort({ createdAt: -1 }).lean()
+  response.json({ data: products, count: products.length })
+}
+
+export async function restoreProduct(request: AuthenticatedRequest, response: Response) {
+  const product = await Product.findOneAndUpdate(
+    { id: request.params.productId },
+    { $set: { isActive: true } },
+    { new: true },
+  )
+  if (!product) { response.status(404).json({ message: 'Product not found' }); return }
+  response.json({ data: product })
+}

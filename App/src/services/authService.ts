@@ -1,9 +1,5 @@
-export type AuthUser = {
-  id: string;
-  name: string;
-  email: string;
-  role: "customer" | "admin";
-};
+import type { User } from '../types/user';
+export type AuthUser = User;
 type AuthResponse = { data: { token: string; user: AuthUser } };
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000/api";

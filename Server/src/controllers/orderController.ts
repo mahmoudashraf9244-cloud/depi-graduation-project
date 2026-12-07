@@ -6,12 +6,25 @@ import { Product } from '../models/Product.js'
 import { calculateOrderTotal, validateOrderQuantity } from '../services/orderRules.js'
 
 export async function createOrder(request: AuthenticatedRequest, response: Response) {
-  const { items, shippingAddress } = request.body as { items?: Array<{ productId: string; quantity: number }>; shippingAddress?: Record<string, string> }
+  const { items, shippingAddress } = request.body as { items?: Array<{ productId: string; quantity: number; expectedUnitPrice?: number }>; shippingAddress?: Record<string, string> }
   if (!Array.isArray(items) || items.length === 0 || !shippingAddress) {
     response.status(400).json({ message: 'Items and shippingAddress are required' })
     return
   }
-  items.forEach((item) => validateOrderQuantity(item.quantity))
+  try {
+    items.forEach((item) => {
+      if (!item || typeof item.productId !== 'string' || !item.productId.trim()) throw new Error('A valid product reference is required')
+      validateOrderQuantity(item.quantity)
+      if (item.expectedUnitPrice !== undefined && (!Number.isFinite(item.expectedUnitPrice) || item.expectedUnitPrice < 0)) throw new Error('Expected price must be a valid amount')
+    })
+  } catch (error) {
+    response.status(400).json({ message: error instanceof Error ? error.message : 'Invalid order items' })
+    return
+  }
+  if (['fullName', 'phone', 'addressLine', 'city'].some((key) => typeof shippingAddress[key] !== 'string' || !shippingAddress[key].trim()) || !/^\+?[\d\s()-]{7,20}$/.test(shippingAddress.phone ?? '')) {
+    response.status(400).json({ message: 'Valid name, phone number, address, and city are required' })
+    return
+  }
   const session = await mongoose.startSession()
   try {
     let createdOrder: unknown
@@ -25,6 +38,7 @@ export async function createOrder(request: AuthenticatedRequest, response: Respo
         )
         if (!product) throw new Error(`Insufficient stock for product ${item.productId}`)
         const unitPrice = product.discountPrice ?? product.price
+        if (item.expectedUnitPrice !== undefined && item.expectedUnitPrice !== unitPrice) throw new Error('Prices have changed. Review your cart and confirm again.')
         orderItems.push({ productId: product.id, nameSnapshot: product.name, unitPrice, quantity: item.quantity, lineTotal: unitPrice * item.quantity })
       }
       const subtotal = calculateOrderTotal(orderItems)

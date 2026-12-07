@@ -1,3 +1,5 @@
-.file-picker { position: relative; display: grid; gap: .5rem; }
-.file-picker input[type='file'] { width: 100%; padding: .55rem; border: 1px dashed var(--accent); border-radius: 10px; color: var(--text); background: var(--tint); font: inherit; cursor: pointer; }
-.file-picker input[type='file']::file-selector-button { margin-inline-end: .75rem; border: 0; border-radius: 8px; padding: .55rem .8rem; color: var(--page); background: var(--accent); font: inherit; cursor: pointer; }
+.admin-product-form { scroll-margin-top: 5rem; }
+.admin-products-search { display: block; max-width: 320px; margin: 1.5rem 0 1rem; font-weight: 600; color: var(--muted); }
+.admin-products-search input { display: block; width: 100%; margin-top: .4rem; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; color: var(--text); background: var(--page); font: inherit; }
+.product-status { color: var(--accent); font-weight: 700; }
+.product-status--active { color: var(--success, #2f8f62); }

@@ -11,9 +11,9 @@ Server/    Node.js + Express + TypeScript API
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 22.18 or newer (Node.js 24 recommended)
 - npm 10 or newer
-- MongoDB Atlas or a local MongoDB instance
+- MongoDB Atlas or a MongoDB replica set. Checkout and cancellation use transactions; a standalone MongoDB instance does not support them.
 
 ## Configuration
 
@@ -30,7 +30,7 @@ Fill in the values in `Server/.env`:
 PORT=5000
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
-CLIENT_ORIGIN=http://localhost:5173
+FRONTEND_ORIGIN=http://localhost:5173
 ```
 
 Never commit `.env` or `.env.local` files.
@@ -126,6 +126,7 @@ Keep the Node server running with a process manager in production. Do not expose
 ```powershell
 cd App
 npm run lint
+npm test
 npx tsc -p tsconfig.app.json --noEmit
 npm run build
 ```
@@ -140,3 +141,22 @@ npm run build
 - Real environment files are local-only.
 - `node_modules`, `dist`, logs, and editor files are ignored.
 - Stock deduction is handled by the API so concurrent checkout requests cannot oversell inventory.
+- Order cancellation restores stock in a transaction. Cancelled and delivered orders cannot be reopened.
+- Checkout refreshes prices and stock before confirmation and rejects price changes that occur during submission.
+
+## Architecture
+
+`App/src/pages` owns route screens, `components` contains shared UI, `contexts` owns authentication/cart/preferences state, `services` owns HTTP requests, `types` contains shared frontend contracts, and `utils` contains display and product-content helpers. Screen-specific styles sit beside their screens; shared tokens live in `styles/tokens.css`.
+
+`Server/src/routes` wires middleware to controllers, `controllers` handles HTTP input/output, `services` owns authentication and order rules/workflows, and `models` defines MongoDB documents. Customers receive an order receipt after checkout. Order management is available to admins under `/admin/orders`.
+
+## Seed local data
+
+Configure the database and admin values in `Server/.env`, then run from `Server`:
+
+```powershell
+npx tsx src/scripts/seedProducts.ts
+npx tsx src/scripts/seedAdmin.ts
+```
+
+The catalog seed upserts products by SKU. Do not seed a production database without reviewing the reference catalog first.

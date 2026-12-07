@@ -16,3 +16,7 @@
 
 # Internal planning notes
 docs/superpowers/
+
+# Local browser audit dependencies and private test records
+.qa-tools/
+qa-audit/

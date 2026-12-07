@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/nova-space-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#12402F" />
+    <meta name="theme-color" content="#0B0E12" />
     <title>Nova Space — Smart Shopping</title>
   </head>
   <body>
+    <!-- set the theme before first paint, so there's no light-theme flash before React mounts -->
+    <script>document.documentElement.dataset.theme = localStorage.getItem('nova_space_theme') === 'light' ? 'light' : 'dark'</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

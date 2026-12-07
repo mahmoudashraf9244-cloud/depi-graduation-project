@@ -1,11 +1,12 @@
 import type { ShippingAddress } from "../types/order";
 import type { Product } from "../types/product";
+import type { CustomerOrder } from './customerOrders';
 
 type CreateOrderInput = {
   products: { product: Product; quantity: number }[];
   shippingAddress: ShippingAddress;
 };
-type CreatedOrder = { _id: string; total: number; status: string };
+type CreatedOrder = CustomerOrder;
 
 export async function createOrder(
   input: CreateOrderInput,
@@ -23,6 +24,7 @@ export async function createOrder(
         items: input.products.map(({ product, quantity }) => ({
           productId: product.id,
           quantity,
+          expectedUnitPrice: product.discountPrice ?? product.price,
         })),
         shippingAddress: {
           ...input.shippingAddress,
