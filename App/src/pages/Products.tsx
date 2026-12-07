@@ -25,36 +25,92 @@ function Products() {
       .finally(() => setIsLoading(false))
   }, [])
 
-  const categories = useMemo(() => ['All', ...new Set(products.map((product) => product.category))], [products])
-  const visibleProducts = useMemo(() => products.filter((product) => {
-    const matchesQuery = `${product.name} ${product.description}`.toLowerCase().includes(query.toLowerCase())
-    const matchesCategory = category === 'All' || product.category === category
-    const matchesDiscount = !discountedOnly || (product.discountPrice !== null && product.discountPrice < product.price)
-    return matchesQuery && matchesCategory && matchesDiscount && (!inStockOnly || product.stock > 0)
-  }), [products, query, category, inStockOnly, discountedOnly])
+  const categories = useMemo(
+    () => ['All', ...new Set(products.map((product) => product.category))],
+    [products],
+  )
+  const visibleProducts = useMemo(
+    () =>
+      products.filter((product) => {
+        const matchesQuery = `${product.name} ${product.description}`
+          .toLowerCase()
+          .includes(query.toLowerCase())
+        const matchesCategory = category === 'All' || product.category === category
+        const matchesDiscount =
+          !discountedOnly ||
+          (product.discountPrice !== null && product.discountPrice < product.price)
+        return (
+          matchesQuery && matchesCategory && matchesDiscount && (!inStockOnly || product.stock > 0)
+        )
+      }),
+    [products, query, category, inStockOnly, discountedOnly],
+  )
 
   return (
     <main>
       <header>
         <p>{ar ? 'كتالوج Nova Space' : 'Nova Space catalog'}</p>
         <h1>{ar ? 'المنتجات' : 'Products'}</h1>
-        <p>{ar ? 'تصفح المنتجات المتاحة والمخزون الحالي.' : 'Browse the available products and their current stock.'}</p>
+        <p>
+          {ar
+            ? 'تصفح المنتجات المتاحة والمخزون الحالي.'
+            : 'Browse the available products and their current stock.'}
+        </p>
       </header>
 
-      {!isLoading && !error && products.length > 0 && <div className="catalog-toolbar" aria-label="Product filters">
-        <label>{ar ? 'البحث عن المنتجات' : 'Search products'}<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ar ? 'ابحث بالاسم' : 'Search by name'} /></label>
-        <label>{ar ? 'الفئة' : 'Category'}<select value={category} onChange={(event) => { const next = new URLSearchParams(searchParams); if (event.target.value === 'All') next.delete('category'); else next.set('category', event.target.value); setSearchParams(next) }}>{categories.map((item) => <option key={item} value={item}>{item === 'All' && ar ? 'كل الفئات' : item}</option>)}</select></label>
-        <label className="checkbox-label"><input type="checkbox" checked={inStockOnly} onChange={(event) => setInStockOnly(event.target.checked)} /> {ar ? 'المتاح فقط' : 'In stock only'}</label>
-      </div>}
+      {!isLoading && !error && products.length > 0 && (
+        <div className="catalog-toolbar" aria-label="Product filters">
+          <label>
+            {ar ? 'البحث عن المنتجات' : 'Search products'}
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={ar ? 'ابحث بالاسم' : 'Search by name'}
+            />
+          </label>
+          <label>
+            {ar ? 'الفئة' : 'Category'}
+            <select
+              value={category}
+              onChange={(event) => {
+                const next = new URLSearchParams(searchParams)
+                if (event.target.value === 'All') next.delete('category')
+                else next.set('category', event.target.value)
+                setSearchParams(next)
+              }}
+            >
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item === 'All' && ar ? 'كل الفئات' : item}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={inStockOnly}
+              onChange={(event) => setInStockOnly(event.target.checked)}
+            />{' '}
+            {ar ? 'المتاح فقط' : 'In stock only'}
+          </label>
+        </div>
+      )}
 
       {isLoading && <p role="status">{ar ? 'جاري تحميل المنتجات…' : 'Loading products…'}</p>}
       {error && <p role="alert">{ar ? 'المنتجات غير متاحة مؤقتًا. حاول تحديث الصفحة.' : error}</p>}
-      {!isLoading && !error && visibleProducts.length === 0 && <p role="status">{ar ? 'لا توجد منتجات تطابق البحث والفلاتر.' : 'No products match these filters.'}</p>}
-      {!isLoading && !error && visibleProducts.length > 0 && <section className="product-grid" aria-label="Product list">
-        {visibleProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </section>}
+      {!isLoading && !error && visibleProducts.length === 0 && (
+        <p role="status">
+          {ar ? 'لا توجد منتجات تطابق البحث والفلاتر.' : 'No products match these filters.'}
+        </p>
+      )}
+      {!isLoading && !error && visibleProducts.length > 0 && (
+        <section className="product-grid" aria-label="Product list">
+          {visibleProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </section>
+      )}
     </main>
   )
 }

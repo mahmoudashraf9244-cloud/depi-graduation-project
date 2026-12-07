@@ -27,7 +27,11 @@ function App() {
         <Route path="/orders/:orderId" element={<OrderReceipt />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route element={<AdminRoute />}><Route path="/admin" element={<AdminDashboard />} /><Route path="/admin/products" element={<AdminProducts />} /><Route path="/admin/orders" element={<AdminOrders />} /></Route>
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
+        </Route>
         {/* must stay last: catches any URL that didn't match a route above */}
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -1,5 +1,28 @@
-.admin-product-form { scroll-margin-top: 5rem; }
-.admin-products-search { display: block; max-width: 320px; margin: 1.5rem 0 1rem; font-weight: 600; color: var(--muted); }
-.admin-products-search input { display: block; width: 100%; margin-top: .4rem; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; color: var(--text); background: var(--page); font: inherit; }
-.product-status { color: var(--accent); font-weight: 700; }
-.product-status--active { color: var(--success, #2f8f62); }
+.admin-product-form {
+  scroll-margin-top: 5rem;
+}
+.admin-products-search {
+  display: block;
+  max-width: 320px;
+  margin: 1.5rem 0 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.admin-products-search input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  color: var(--text);
+  background: var(--page);
+  font: inherit;
+}
+.product-status {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.product-status--active {
+  color: var(--success, #2f8f62);
+}

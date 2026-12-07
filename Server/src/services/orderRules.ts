@@ -1,7 +1,8 @@
 export type OrderLine = { unitPrice: number; quantity: number }
 
 export function validateOrderQuantity(quantity: number) {
-  if (!Number.isInteger(quantity) || quantity <= 0) throw new Error('Quantity must be a positive integer')
+  if (!Number.isInteger(quantity) || quantity <= 0)
+    throw new Error('Quantity must be a positive integer')
 }
 
 export function calculateOrderTotal(lines: OrderLine[]) {

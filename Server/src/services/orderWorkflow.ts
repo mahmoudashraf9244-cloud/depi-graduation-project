@@ -11,12 +11,18 @@ export async function transitionOrderStatus(orderId: string, status: string, act
       const order = await Order.findById(orderId).session(session)
       if (!order) throw new Error('Order not found')
       if (!canAccessOrder(order.userId, actor)) throw new Error('You cannot access this order')
-      if (actor?.role !== 'admin' && status !== 'cancelled') throw new Error('Only an admin can update fulfillment status')
-      if (!canTransitionOrder(order.status, status)) throw new Error(`Cannot change order status from ${order.status} to ${status}`)
+      if (actor?.role !== 'admin' && status !== 'cancelled')
+        throw new Error('Only an admin can update fulfillment status')
+      if (!canTransitionOrder(order.status, status))
+        throw new Error(`Cannot change order status from ${order.status} to ${status}`)
       if (order.status === status) return order
       if (status === 'cancelled') {
         for (const item of order.items) {
-          await Product.updateOne({ id: item.productId }, { $inc: { stock: item.quantity } }, { session })
+          await Product.updateOne(
+            { id: item.productId },
+            { $inc: { stock: item.quantity } },
+            { session },
+          )
         }
       }
       order.status = status as typeof order.status

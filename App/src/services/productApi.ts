@@ -13,8 +13,11 @@ export async function fetchProducts(): Promise<Product[]> {
     return payload.data
   })
   productsRequest = request
-  try { return await request }
-  finally { if (productsRequest === request) productsRequest = null }
+  try {
+    return await request
+  } finally {
+    if (productsRequest === request) productsRequest = null
+  }
 }
 
 // call after any admin create/update/archive so the next fetchProducts() gets fresh data

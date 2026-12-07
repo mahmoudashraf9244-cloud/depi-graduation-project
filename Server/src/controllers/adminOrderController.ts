@@ -9,11 +9,20 @@ export async function listAdminOrders(_request: AuthenticatedRequest, response: 
 
 export async function updateAdminOrderStatus(request: AuthenticatedRequest, response: Response) {
   const allowed = ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
-  if (!allowed.includes(request.body.status)) { response.status(400).json({ message: 'Invalid order status' }); return }
+  if (!allowed.includes(request.body.status)) {
+    response.status(400).json({ message: 'Invalid order status' })
+    return
+  }
   try {
-    const order = await transitionOrderStatus(String(request.params.orderId), request.body.status, request.user)
+    const order = await transitionOrderStatus(
+      String(request.params.orderId),
+      request.body.status,
+      request.user,
+    )
     response.json({ data: order })
   } catch (error) {
-    response.status(409).json({ message: error instanceof Error ? error.message : 'Unable to update order' })
+    response
+      .status(409)
+      .json({ message: error instanceof Error ? error.message : 'Unable to update order' })
   }
 }

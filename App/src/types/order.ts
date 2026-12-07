@@ -1,9 +1,4 @@
-export type OrderStatus =
-  | 'Pending'
-  | 'Processing'
-  | 'Shipped'
-  | 'Delivered'
-  | 'Cancelled'
+export type OrderStatus = 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled'
 
 // field names must match Server/src/models/Order.ts's orderItemSchema
 export type OrderItem = {

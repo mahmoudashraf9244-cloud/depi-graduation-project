@@ -50,22 +50,47 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 ## Run locally
 
+### Windows PowerShell
+
+If PowerShell reports `npm.ps1 cannot be loaded because running scripts is disabled`, use `npm.cmd` instead of `npm`. This runs npm without changing Windows execution policy. Use `npx.cmd` in place of `npx` for the same reason.
+
+After installing dependencies, start the frontend and API together from the root:
+
+```powershell
+.\start-dev.cmd
+```
+
+The launcher selects the project directory automatically and runs `npm.cmd run dev`.
+
+From the project root, install the formatter and development runner once, then start both applications:
+
+```powershell
+npm.cmd install
+npm.cmd --prefix App ci
+npm.cmd --prefix Server ci
+npm.cmd run dev
+```
+
+Use one running instance of each application. If port 5000 or 5173 is occupied, stop the previous process before starting another. The frontend uses a strict port so it cannot silently move to a different port that the API does not allow.
+
+Alternatively, start each application separately:
+
 Open two terminals.
 
 Terminal 1 — API:
 
 ```powershell
 cd Server
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
 
 Terminal 2 — React app:
 
 ```powershell
 cd App
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
 
 The app runs at `http://localhost:5173` and the API at `http://localhost:5000`.
@@ -74,7 +99,7 @@ The app runs at `http://localhost:5173` and the API at `http://localhost:5000`.
 
 ```powershell
 cd App
-npm run build
+npm.cmd run build
 ```
 
 The generated `App/dist` folder is a build artifact and is intentionally ignored by Git.
@@ -123,17 +148,34 @@ Keep the Node server running with a process manager in production. Do not expose
 
 ## Verification
 
+Run all project checks from the root:
+
+```powershell
+npm.cmd run format:check
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+```
+
+To format the maintained codebase:
+
+```powershell
+npm.cmd run format
+```
+
+Prettier and EditorConfig share two-space indentation and LF line endings. Generated builds, dependencies, reference design material, and temporary browser audit artifacts are excluded.
+
 ```powershell
 cd App
-npm run lint
-npm test
-npx tsc -p tsconfig.app.json --noEmit
-npm run build
+npm.cmd run lint
+npm.cmd test
+npx.cmd tsc -p tsconfig.app.json --noEmit
+npm.cmd run build
 ```
 
 ```powershell
 cd Server
-npm run build
+npm.cmd run build
 ```
 
 ## Security notes
@@ -155,8 +197,8 @@ npm run build
 Configure the database and admin values in `Server/.env`, then run from `Server`:
 
 ```powershell
-npx tsx src/scripts/seedProducts.ts
-npx tsx src/scripts/seedAdmin.ts
+npx.cmd tsx src/scripts/seedProducts.ts
+npx.cmd tsx src/scripts/seedAdmin.ts
 ```
 
 The catalog seed upserts products by SKU. Do not seed a production database without reviewing the reference catalog first.

@@ -1,23 +1,117 @@
-.customer-orders { max-width: 900px; padding-bottom: 4rem; }
-.orders-back { display: inline-block; margin-bottom: 1rem; font-size: .9rem; }
-.customer-orders__list { display: grid; gap: 1.2rem; margin-top: 1.5rem; }
-.customer-order { min-width: 0; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.customer-order__heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
-.customer-order__heading h2 { margin: 0 0 .3rem; font-family: inherit; font-size: 1.2rem; font-weight: 700; }
-.customer-order__heading h2 a { text-decoration: none; }
-.customer-order time, .customer-order small { color: var(--muted); font-size: .8rem; }
-.customer-order__status { padding: .3rem .7rem; border-radius: 999px; background: var(--raised); color: var(--accent); font-size: .85rem; }
-.customer-order__status--cancelled { color: var(--muted); }
-.customer-order__items { padding: 0; margin: 1.5rem 0; list-style: none; }
-.customer-order__items li { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
-.customer-order__items div { display: grid; gap: .4rem; min-width: 0; }
-.customer-order__items a { color: var(--text); font-size: .95rem; overflow-wrap: anywhere; }
-.customer-order__items bdi { flex-shrink: 0; font-variant-numeric: tabular-nums; }
-.customer-order__total { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.1rem; }
-.customer-order__total strong { color: var(--accent); font-variant-numeric: tabular-nums; }
-.customer-order__shipping { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.customer-order__shipping h3 { font-family: inherit; font-size: 1rem; font-weight: 600; }
-.customer-order__shipping p { color: var(--muted); line-height: 1.8; overflow-wrap: anywhere; }
-.customer-order__cancel { margin-top: 1.5rem; }
-.customer-order__cancel p, .customer-order__note { color: var(--muted); font-size: .85rem; }
-@media (max-width: 400px) { .customer-order__items li { flex-direction: column; gap: .5rem; } }
+.customer-orders {
+  max-width: 900px;
+  padding-bottom: 4rem;
+}
+.orders-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.customer-orders__list {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+.customer-order {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.customer-order__heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.customer-order__heading h2 {
+  margin: 0 0 0.3rem;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.customer-order__heading h2 a {
+  text-decoration: none;
+}
+.customer-order time,
+.customer-order small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.customer-order__status {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+}
+.customer-order__status--cancelled {
+  color: var(--muted);
+}
+.customer-order__items {
+  padding: 0;
+  margin: 1.5rem 0;
+  list-style: none;
+}
+.customer-order__items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.customer-order__items div {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.customer-order__items a {
+  color: var(--text);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.customer-order__items bdi {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.customer-order__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+.customer-order__total strong {
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+.customer-order__shipping {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.customer-order__shipping h3 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.customer-order__shipping p {
+  color: var(--muted);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.customer-order__cancel {
+  margin-top: 1.5rem;
+}
+.customer-order__cancel p,
+.customer-order__note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@media (max-width: 400px) {
+  .customer-order__items li {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

@@ -5,7 +5,10 @@ import mongoose from 'mongoose'
 import { canAccessOrder } from '../services/orderAccess.js'
 
 export async function getOrder(request: AuthenticatedRequest, response: Response) {
-  if (!mongoose.isValidObjectId(request.params.orderId)) { response.status(400).json({ message: 'Invalid order reference' }); return }
+  if (!mongoose.isValidObjectId(request.params.orderId)) {
+    response.status(400).json({ message: 'Invalid order reference' })
+    return
+  }
   const order = await Order.findById(request.params.orderId).lean()
   if (!order) {
     response.status(404).json({ message: 'Order not found' })

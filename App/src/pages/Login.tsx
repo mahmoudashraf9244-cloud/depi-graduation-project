@@ -1,28 +1,28 @@
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { login } from "../services/authService";
-import { useAuth } from "../contexts/AuthContext";
-import Button from "../components/Button";
-import { usePreferences } from "../contexts/PreferencesContext";
+import { useState, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { login } from '../services/authService'
+import { useAuth } from '../contexts/AuthContext'
+import Button from '../components/Button'
+import { usePreferences } from '../contexts/PreferencesContext'
 
 export default function Login() {
-  const navigate = useNavigate();
-  const { setSession } = useAuth();
-  const { language } = usePreferences();
-  const ar = language === 'ar';
-  const [error, setError] = useState("");
+  const navigate = useNavigate()
+  const { setSession } = useAuth()
+  const { language } = usePreferences()
+  const ar = language === 'ar'
+  const [error, setError] = useState('')
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
     try {
       const data = await login({
-        email: String(form.get("email")),
-        password: String(form.get("password")),
-      });
-      setSession(data.token, data.user);
-      navigate("/products");
+        email: String(form.get('email')),
+        password: String(form.get('password')),
+      })
+      setSession(data.token, data.user)
+      navigate('/products')
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to login");
+      setError(e instanceof Error ? e.message : 'Unable to login')
     }
   }
   return (
@@ -43,13 +43,12 @@ export default function Login() {
             {error}
           </p>
         )}
-        <Button type="submit">
-          {ar ? 'دخول' : 'Log in'}
-        </Button>
+        <Button type="submit">{ar ? 'دخول' : 'Log in'}</Button>
       </form>
       <p>
-        {ar ? 'جديد هنا؟' : 'New here?'} <Link to="/register">{ar ? 'إنشاء حساب' : 'Create an account'}</Link>
+        {ar ? 'جديد هنا؟' : 'New here?'}{' '}
+        <Link to="/register">{ar ? 'إنشاء حساب' : 'Create an account'}</Link>
       </p>
     </main>
-  );
+  )
 }

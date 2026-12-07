@@ -11,6 +11,14 @@ import { PreferencesProvider } from './contexts/PreferencesContext'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter><PreferencesProvider><AuthProvider><CartProvider><App /></CartProvider></AuthProvider></PreferencesProvider></BrowserRouter>
+    <BrowserRouter>
+      <PreferencesProvider>
+        <AuthProvider>
+          <CartProvider>
+            <App />
+          </CartProvider>
+        </AuthProvider>
+      </PreferencesProvider>
+    </BrowserRouter>
   </StrictMode>,
 )

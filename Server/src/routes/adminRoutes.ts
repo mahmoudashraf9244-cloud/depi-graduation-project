@@ -1,5 +1,11 @@
 import { Router } from 'express'
-import { archiveProduct, createProduct, listAdminProducts, restoreProduct, updateProduct } from '../controllers/adminProductController.js'
+import {
+  archiveProduct,
+  createProduct,
+  listAdminProducts,
+  restoreProduct,
+  updateProduct,
+} from '../controllers/adminProductController.js'
 import { adminMiddleware, authMiddleware } from '../middleware/authMiddleware.js'
 import { listAdminOrders, updateAdminOrderStatus } from '../controllers/adminOrderController.js'
 import { getDashboardMetrics } from '../controllers/adminDashboardController.js'

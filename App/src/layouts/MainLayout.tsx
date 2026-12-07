@@ -6,7 +6,9 @@ function MainLayout() {
   return (
     <div className="app-shell">
       <Navbar />
-      <div className="app-shell__content"><Outlet /></div>
+      <div className="app-shell__content">
+        <Outlet />
+      </div>
       <Footer />
     </div>
   )

@@ -8,5 +8,8 @@ const categoryImages: Record<string, string> = {
 }
 
 export function getProductFallbackImage(category: string) {
-  return categoryImages[category] ?? 'https://ecommerce.routemisr.com/Route-Academy-categories/1681511121316.png'
+  return (
+    categoryImages[category] ??
+    'https://ecommerce.routemisr.com/Route-Academy-categories/1681511121316.png'
+  )
 }

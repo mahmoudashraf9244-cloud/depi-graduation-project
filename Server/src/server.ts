@@ -17,15 +17,17 @@ const allowedFrontendOrigins = new Set([
   'http://127.0.0.1:5173',
 ])
 
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedFrontendOrigins.has(origin)) {
-      callback(null, true)
-      return
-    }
-    callback(new Error('Origin is not allowed by Nova Space API CORS policy'))
-  },
-}))
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedFrontendOrigins.has(origin)) {
+        callback(null, true)
+        return
+      }
+      callback(new Error('Origin is not allowed by Nova Space API CORS policy'))
+    },
+  }),
+)
 app.use(express.json())
 
 app.get('/api/health', (_request, response) => {
@@ -38,12 +40,22 @@ app.use('/api/admin', adminRoutes)
 
 async function startServer() {
   await connectDatabase()
-  app.listen(port, () => {
-    console.log(`Nova Space API listening on port ${port}`)
+  await new Promise<void>((resolve, reject) => {
+    const server = app.listen(port, () => {
+      console.log(`Nova Space API listening on http://localhost:${port}`)
+      resolve()
+    })
+    server.once('error', reject)
   })
 }
 
 startServer().catch((error) => {
-  console.error('Unable to start Nova Space API', error)
+  if (error?.code === 'EADDRINUSE') {
+    console.error(
+      `Port ${port} is already in use. Stop the previous API process or choose another PORT in Server/.env.`,
+    )
+  } else {
+    console.error('Unable to start Nova Space API:', error instanceof Error ? error.message : error)
+  }
   process.exit(1)
 })

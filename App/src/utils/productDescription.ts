@@ -8,7 +8,11 @@ export function parseProductDescription(description: string) {
     if (label && value) {
       attributes.push({ label, value })
     } else {
-      const text = row.trim().replace(/\|\s*:/g, ':').replace(/^ShellFabric\d*\s*/i, '').trim()
+      const text = row
+        .trim()
+        .replace(/\|\s*:/g, ':')
+        .replace(/^ShellFabric\d*\s*/i, '')
+        .trim()
       if (text) paragraphs.push(text)
     }
   }
@@ -21,7 +25,8 @@ export function productHeading(name: string) {
     return { title: withConfiguration[1], configuration: withConfiguration[2] }
   }
   const screenConfiguration = name.match(/^(.*?Laptop.*?)\s+(\d{2}(?:\.\d+)?[ -]Inch\b.*)$/i)
-  if (screenConfiguration) return { title: screenConfiguration[1], configuration: screenConfiguration[2] }
+  if (screenConfiguration)
+    return { title: screenConfiguration[1], configuration: screenConfiguration[2] }
   const offer = name.indexOf(' - WE Offer')
   if (offer > 0) return { title: name.slice(0, offer), configuration: name.slice(offer + 3) }
   return { title: name, configuration: '' }
