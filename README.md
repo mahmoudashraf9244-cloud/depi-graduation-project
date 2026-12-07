@@ -1,7 +1,7 @@
 # Nova Space
 
 Nova Space is a full-stack e-commerce inventory project built for the DEPI graduation project. It includes a React storefront, a Node.js/Express API, MongoDB persistence, authentication, admin product/order management, and atomic stock handling during checkout.
-
+MOhamed Abdellatif
 ## Project structure
 
 ```text
