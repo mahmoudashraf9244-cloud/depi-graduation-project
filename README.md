@@ -11,6 +11,27 @@
   </p>
 </div>
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-dark.png" alt="Home page in dark theme" /><br/><sub><b>Home</b> — hero built from real catalog products</sub></td>
+    <td width="50%"><img src="docs/screenshots/products-dark.png" alt="Product catalog with search and filters" /><br/><sub><b>Catalog</b> — search, category and stock filters</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/product-details-dark.png" alt="Product details page" /><br/><sub><b>Product details</b> — specifications, pricing and stock-aware quantity</sub></td>
+    <td width="50%"><img src="docs/screenshots/home-light.png" alt="Home page in light theme" /><br/><sub><b>Light theme</b> — the same page, switched from the navbar</sub></td>
+  </tr>
+</table>
+
+## Project at a glance
+
+<p align="center">
+  <img src="project-requirements/Project-Infographic.png" alt="Nova Space project infographic: team, code size, screens, catalog, order lifecycle and testing" width="760" />
+</p>
+
+<p align="center"><sub>Also available as <a href="project-requirements/Project-Infographic.pdf">a printable PDF</a>.</sub></p>
+
 ## What it does
 
 Nova Space brings a customer storefront and an admin inventory workspace together. Customers can discover products, manage a cart, place orders, and view a receipt. Admins can manage products and order fulfillment. The API validates requests and protects stock updates so concurrent checkouts cannot oversell inventory.

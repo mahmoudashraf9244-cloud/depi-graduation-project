@@ -20,3 +20,6 @@ docs/superpowers/
 # Local browser audit dependencies and private test records
 .qa-tools/
 qa-audit/
+
+# Large local media (demo recordings are shared outside the repository)
+*.mp4
