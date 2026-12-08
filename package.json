@@ -3,10 +3,10 @@
   "private": true,
   "scripts": {
     "assets:cache": "node --env-file=Server/.env scripts/cache-product-assets.mjs",
-    "dev": "concurrently --kill-others-on-fail --names api,web \"npm run dev:api\" \"npm run dev:web\"",
+    "dev": "node scripts/dev.mjs",
     "dev:api": "npm --prefix Server run dev",
     "dev:web": "npm --prefix App run dev",
-    "test": "npm --prefix App test && npm --prefix Server test",
+    "test": "node --test scripts/*.test.mjs && npm --prefix App test && npm --prefix Server test",
     "build": "npm --prefix App run build && npm --prefix Server run build",
     "lint": "npm --prefix App run lint",
     "format": "prettier --write .",

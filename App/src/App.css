@@ -1118,7 +1118,6 @@ a:focus {
   color: var(--muted);
 }
 
-
 :root[data-theme='dark'] {
   --page: #000000;
   --surface: #000000;
