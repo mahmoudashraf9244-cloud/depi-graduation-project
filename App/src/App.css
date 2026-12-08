@@ -1117,3 +1117,10 @@ a:focus {
 .admin-order-final-status small {
   color: var(--muted);
 }
+
+
+:root[data-theme='dark'] {
+  --page: #000000;
+  --surface: #000000;
+  --raised: #000000;
+}
