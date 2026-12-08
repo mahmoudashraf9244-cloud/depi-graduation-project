@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
         {user?.role === 'admin' ? (
           <div className="site-footer__column">
-            <h3>{ar ? 'إدارة المتجر' : 'Store management'}</h3>
+            <h2>{ar ? 'إدارة المتجر' : 'Store management'}</h2>
             <Link to="/admin">{ar ? 'لوحة التحكم' : 'Dashboard'}</Link>
             <Link to="/admin/products">{ar ? 'المنتجات' : 'Admin Products'}</Link>
             <Link to="/admin/orders">{ar ? 'الطلبات' : 'Admin Orders'}</Link>
@@ -49,13 +49,13 @@ export default function Footer() {
         ) : (
           <>
             <div className="site-footer__column">
-              <h3>{ar ? 'تسوق' : 'Shop'}</h3>
+              <h2>{ar ? 'تسوق' : 'Shop'}</h2>
               <Link to="/products">{ar ? 'كل المنتجات' : 'All products'}</Link>
               <Link to="/products?discounted=true">{ar ? 'العروض' : 'Current offers'}</Link>
               <Link to="/cart">{ar ? 'سلة التسوق' : 'Your cart'}</Link>
             </div>
             <div className="site-footer__column">
-              <h3>{ar ? 'حسابك' : 'Your account'}</h3>
+              <h2>{ar ? 'حسابك' : 'Your account'}</h2>
               {user ? (
                 <button className="site-footer__action" type="button" onClick={logout}>
                   {ar ? 'تسجيل الخروج' : 'Log out'}

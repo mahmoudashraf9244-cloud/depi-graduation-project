@@ -56,7 +56,7 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
   }
 
   return (
-    <article
+    <div
       className="product-card"
       role="link"
       tabIndex={0}
@@ -116,7 +116,7 @@ function ProductCard({ product, priority = false }: ProductCardProps) {
           </button>
         )}
       </div>
-    </article>
+    </div>
   )
 }
 

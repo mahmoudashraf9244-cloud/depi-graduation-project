@@ -324,16 +324,21 @@ html[dir='rtl'] .home-hero__shop-icon {
   display: block;
   height: 220px;
   overflow: hidden;
+  /* a visible edge, not just a soft shadow, so the tile reads as separate from the page
+     even where the photo itself is near-white/cream and would otherwise blend in */
+  border: 1px solid var(--line);
   border-radius: 16px;
   text-decoration: none;
   box-shadow: var(--shadow);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 .category-tile:hover,
 .category-tile:focus-visible {
   transform: translateY(-3px);
+  border-color: var(--accent);
   box-shadow: var(--shadow-lg);
 }
 .category-tile__image {

@@ -92,7 +92,7 @@
   gap: 0.8rem;
 }
 
-.site-footer__column h3 {
+.site-footer__column h2 {
   margin: 0 0 0.45rem;
   color: var(--text);
   font-size: 1rem;

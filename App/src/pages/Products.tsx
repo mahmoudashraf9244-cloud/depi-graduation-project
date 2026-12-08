@@ -55,18 +55,54 @@ function Products() {
       </header>
 
       {!isLoading && !error && products.length > 0 && (
-        <div className="catalog-toolbar" aria-label="Product filters">
-          <label>
+        <section className="catalog-toolbar" aria-label={ar ? 'فلاتر المنتجات' : 'Product filters'}>
+          <div className="catalog-toolbar__heading">
+            <div>
+              <span className="catalog-toolbar__eyebrow">
+                {ar ? 'اكتشف المجموعة' : 'Explore the collection'}
+              </span>
+              <h2>{ar ? 'ابحث وصفِّي' : 'Find your next favorite'}</h2>
+            </div>
+            <span className="catalog-toolbar__count" aria-live="polite">
+              <strong>{visibleProducts.length}</strong> {ar ? 'منتج' : 'products'}
+            </span>
+          </div>
+          <label className="catalog-toolbar__search-label">
             {ar ? 'البحث عن المنتجات' : 'Search products'}
-            <input
-              value={query}
-              onChange={(event) => {
-                const next = new URLSearchParams(searchParams)
-                next.set('q', event.target.value)
-                setSearchParams(next, { replace: true })
-              }}
-              placeholder={ar ? 'ابحث بالاسم' : 'Search by name'}
-            />
+            <span className="catalog-search-field">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                type="text"
+                aria-label={ar ? 'البحث عن المنتجات' : 'Search products'}
+                value={query}
+                onChange={(event) => {
+                  const next = new URLSearchParams(searchParams)
+                  if (event.target.value) next.set('q', event.target.value)
+                  else next.delete('q')
+                  setSearchParams(next, { replace: true })
+                }}
+                placeholder={ar ? 'ابحث بالاسم' : 'Search by name'}
+              />
+              {query && (
+                <button
+                  className="catalog-search-field__clear"
+                  type="button"
+                  aria-label={ar ? 'مسح البحث' : 'Clear search'}
+                  onClick={() => {
+                    const next = new URLSearchParams(searchParams)
+                    next.delete('q')
+                    setSearchParams(next, { replace: true })
+                  }}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m7 7 10 10M17 7 7 17" />
+                  </svg>
+                </button>
+              )}
+            </span>
           </label>
           <label>
             {ar ? 'الفئة' : 'Category'}
@@ -94,7 +130,7 @@ function Products() {
             />{' '}
             {ar ? 'المتاح فقط' : 'In stock only'}
           </label>
-        </div>
+        </section>
       )}
 
       {isLoading && <p role="status">{ar ? 'جاري تحميل المنتجات…' : 'Loading products…'}</p>}

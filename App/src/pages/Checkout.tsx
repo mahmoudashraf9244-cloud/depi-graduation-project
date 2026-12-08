@@ -143,7 +143,7 @@ export default function Checkout() {
               required
               name="phone"
               type="tel"
-              pattern="\+?[0-9 ()\-]{7,20}"
+              pattern="\+?[0-9 \(\)\-]{7,20}"
               title={
                 ar
                   ? 'أدخل رقم هاتف صحيحًا من 7 إلى 20 حرفًا.'

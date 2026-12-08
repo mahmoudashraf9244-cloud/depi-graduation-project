@@ -15,7 +15,8 @@ export default function Navbar() {
   const isAdmin = user?.role === 'admin'
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    navigate(`/products?q=${encodeURIComponent(search.trim())}`)
+    const query = search.trim()
+    navigate(query ? `/products?q=${encodeURIComponent(query)}` : '/products')
   }
   return (
     <header className="site-header">
@@ -47,14 +48,32 @@ export default function Navbar() {
           )}
         </div>
         {!isAdmin && (
-          <form className="nav-search" role="search" onSubmit={submitSearch}>
+          <form
+            className="nav-search"
+            role="search"
+            aria-label={ar ? 'بحث في المنتجات' : 'Search the catalog'}
+            onSubmit={submitSearch}
+          >
             <input
+              type="text"
               aria-label={ar ? 'ابحث عن المنتجات' : 'Search products'}
-              placeholder={ar ? 'ابحث عن المنتجات' : 'Search products'}
+              placeholder={ar ? 'ابحث باسم المنتج' : 'Search by product name'}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
-            <button type="submit" aria-label={ar ? 'بحث' : 'Search'}>
+            {search && (
+              <button
+                className="nav-search__clear"
+                type="button"
+                aria-label={ar ? 'مسح البحث' : 'Clear search'}
+                onClick={() => setSearch('')}
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m7 7 10 10M17 7 7 17" />
+                </svg>
+              </button>
+            )}
+            <button className="nav-search__submit" type="submit" aria-label={ar ? 'بحث' : 'Search'}>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="10.5" cy="10.5" r="6.5" />
                 <path d="m16 16 4 4" />
@@ -65,9 +84,11 @@ export default function Navbar() {
         <div className="nav-actions">
           {!isAdmin && (
             <NavLink
-              className="cart-link nav-link position-relative"
+              className={({ isActive }) =>
+                `cart-link nav-link position-relative${isActive ? ' active' : ''}${itemCount ? ' cart-link--has-items' : ''}`
+              }
               to="/cart"
-              aria-label={ar ? `السلة، ${itemCount} منتجات` : `Cart, ${itemCount} items`}
+              aria-label={ar ? `السلة ${itemCount} منتجات` : `Cart ${itemCount} items`}
             >
               <svg className="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20 8H6" />
@@ -76,7 +97,8 @@ export default function Navbar() {
               </svg>
               <span>{ar ? 'السلة' : 'Cart'}</span>
               {itemCount > 0 && (
-                <span className="cart-badge badge rounded-pill" aria-hidden="true">
+                <span className="cart-badge badge rounded-pill" key={itemCount} aria-hidden="true">
+                  {' '}
                   {itemCount}
                 </span>
               )}
