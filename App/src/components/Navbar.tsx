@@ -28,7 +28,12 @@ export default function Navbar() {
         </NavLink>
         <div className="nav-groups">
           <nav className="nav-group" aria-label="Store navigation">
-            <NavLink to="/">{ar ? 'الرئيسية' : 'Home'}</NavLink>
+            <NavLink
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
+            >
+              {ar ? 'الرئيسية' : 'Home'}
+            </NavLink>
             <NavLink to="/products">{ar ? 'المنتجات' : 'Products'}</NavLink>
           </nav>
           {user?.role === 'admin' && (

@@ -131,14 +131,26 @@ export default function Home() {
         )}
       </section>
 
-      {!loading && categoryTiles.length > 0 && (
-        <section className="home-section" aria-label={ar ? 'تسوق حسب الفئة' : 'Shop by category'}>
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{ar ? 'تسوق حسب الفئة' : 'Shop by category'}</p>
-              <h2>{ar ? 'كل الأقسام في مكان واحد' : 'Every department, one place'}</h2>
-            </div>
+      <section className="home-section" aria-label={ar ? 'تسوق حسب الفئة' : 'Shop by category'}>
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">{ar ? 'تسوق حسب الفئة' : 'Shop by category'}</p>
+            <h2>{ar ? 'كل الأقسام في مكان واحد' : 'Every department, one place'}</h2>
           </div>
+        </div>
+        {loading ? (
+          <div className="category-rail category-rail--loading" aria-busy="true">
+            {Array.from({ length: 3 }, (_, index) => (
+              <div className="category-tile category-tile--skeleton" key={index} />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="category-rail category-rail--state">
+            <p className="state-message" role="status">
+              {ar ? 'تعذر تحميل الأقسام الآن.' : 'Categories are unavailable right now.'}
+            </p>
+          </div>
+        ) : categoryTiles.length > 0 ? (
           <div className="category-rail">
             {categoryTiles.map((tile) => (
               <Link
@@ -163,8 +175,12 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <div className="category-rail category-rail--state">
+            <p className="state-message">{ar ? 'لا توجد أقسام حاليًا.' : 'No categories yet.'}</p>
+          </div>
+        )}
+      </section>
 
       <section className="promo-grid" aria-label={ar ? 'عروض المتجر' : 'Store promotions'}>
         <article className="promo-card promo-card--hero">

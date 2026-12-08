@@ -300,6 +300,25 @@ html[dir='rtl'] .home-hero__shop-icon {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
 }
+.category-tile--skeleton {
+  border: 1px solid var(--line);
+  background: linear-gradient(110deg, var(--surface) 20%, var(--raised) 45%, var(--surface) 70%);
+  background-size: 220% 100%;
+  animation: category-shimmer 1.6s ease-in-out infinite;
+}
+.category-rail--state {
+  min-height: 220px;
+  align-items: center;
+}
+.category-rail--state .state-message {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+@keyframes category-shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
 .category-tile {
   position: relative;
   display: block;
@@ -463,6 +482,9 @@ html[dir='rtl'] .home-hero__shop-icon {
   .category-tile,
   .category-tile__image {
     transition: none;
+  }
+  .category-tile--skeleton {
+    animation: none;
   }
   .shop-link:hover,
   .promo-card:hover,

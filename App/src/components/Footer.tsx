@@ -3,16 +3,19 @@ import './Footer.css'
 import { usePreferences } from '../contexts/PreferencesContext'
 import { useAuth } from '../contexts/AuthContext'
 
-const highlights = ['Live inventory', 'Clear, honest pricing', 'Secure checkout']
+const customerHighlights = ['Real product photos', 'Clear prices', 'Simple checkout']
+const adminHighlights = ['Catalog management', 'Stock control', 'Order oversight']
 
 export default function Footer() {
   const { language } = usePreferences()
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
   const ar = language === 'ar'
   // the old "Secure stock updates" dead-looking link was turned into an honest highlight list instead
   return (
     <footer className="site-footer">
-      <div className="site-footer__inner">
+      <div
+        className={`site-footer__inner${user?.role === 'admin' ? ' site-footer__inner--admin' : ''}`}
+      >
         <div className="site-footer__brand-block">
           <Link className="site-footer__brand" to="/">
             <img src="/nova-space-logo.svg" alt="" aria-hidden="true" />
@@ -24,32 +27,49 @@ export default function Footer() {
               : 'Thoughtful products, clear prices, and a smoother way to shop.'}
           </p>
           <ul className="site-footer__highlights">
-            {(ar ? ['المخزون الحالي', 'أسعار واضحة', 'تأكيد الطلب بسهولة'] : highlights).map(
-              (item) => (
-                <li key={item}>{item}</li>
-              ),
-            )}
+            {(ar
+              ? user?.role === 'admin'
+                ? ['إدارة المنتجات', 'متابعة المخزون', 'إدارة الطلبات']
+                : ['صور المنتجات', 'أسعار واضحة', 'طلب سهل']
+              : user?.role === 'admin'
+                ? adminHighlights
+                : customerHighlights
+            ).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
-        <div className="site-footer__column">
-          <h3>{ar ? 'تسوق' : 'Shop'}</h3>
-          <Link to="/products">{ar ? 'كل المنتجات' : 'All products'}</Link>
-          <Link to="/cart">{ar ? 'سلة التسوق' : 'Your cart'}</Link>
-          <Link to={user?.role === 'admin' ? '/admin' : '/login'}>
-            {user?.role === 'admin'
-              ? ar
-                ? 'لوحة التحكم'
-                : 'Dashboard'
-              : ar
-                ? 'الحساب'
-                : 'Account'}
-          </Link>
-        </div>
-        <div className="site-footer__column">
-          <h3>{ar ? 'اكتشف' : 'Explore'}</h3>
-          <Link to="/products">{ar ? 'تصفح الكتالوج' : 'Browse catalog'}</Link>
-          <Link to="/checkout">{ar ? 'إتمام الطلب' : 'Checkout'}</Link>
-        </div>
+        {user?.role === 'admin' ? (
+          <div className="site-footer__column">
+            <h3>{ar ? 'إدارة المتجر' : 'Store management'}</h3>
+            <Link to="/admin">{ar ? 'لوحة التحكم' : 'Dashboard'}</Link>
+            <Link to="/admin/products">{ar ? 'المنتجات' : 'Admin Products'}</Link>
+            <Link to="/admin/orders">{ar ? 'الطلبات' : 'Admin Orders'}</Link>
+          </div>
+        ) : (
+          <>
+            <div className="site-footer__column">
+              <h3>{ar ? 'تسوق' : 'Shop'}</h3>
+              <Link to="/products">{ar ? 'كل المنتجات' : 'All products'}</Link>
+              <Link to="/products?discounted=true">{ar ? 'العروض' : 'Current offers'}</Link>
+              <Link to="/cart">{ar ? 'سلة التسوق' : 'Your cart'}</Link>
+            </div>
+            <div className="site-footer__column">
+              <h3>{ar ? 'حسابك' : 'Your account'}</h3>
+              {user ? (
+                <button className="site-footer__action" type="button" onClick={logout}>
+                  {ar ? 'تسجيل الخروج' : 'Log out'}
+                </button>
+              ) : (
+                <>
+                  <Link to="/login">{ar ? 'تسجيل الدخول' : 'Log in'}</Link>
+                  <Link to="/register">{ar ? 'إنشاء حساب' : 'Create account'}</Link>
+                </>
+              )}
+              <Link to="/checkout">{ar ? 'إتمام الطلب' : 'Checkout'}</Link>
+            </div>
+          </>
+        )}
       </div>
       <div className="site-footer__bottom">
         <small>
