@@ -5,9 +5,13 @@ Nova Space is a full-stack e-commerce inventory project built for the DEPI gradu
 ## Project structure
 
 ```text
-App/       React + TypeScript + Vite storefront
-Server/    Node.js + Express + TypeScript API
+App/                  React + TypeScript + Vite storefront
+Server/               Node.js + Express + TypeScript API
+scripts/              Shared development launcher and product asset preparation
+project-requirements/ Project brief, diagrams, and UI/UX reference material
 ```
+
+The root, `App/`, and `Server/` each have their own `package.json` and lockfile because they install separate tool and application dependencies. Their `node_modules/` folders and generated `dist/` builds are local-only and ignored by Git.
 
 ## Requirements
 
@@ -71,7 +75,7 @@ npm.cmd --prefix Server ci
 npm.cmd run dev
 ```
 
-Use one running instance of each application. If port 5000 or 5173 is occupied, stop the previous process before starting another. The frontend uses a strict port so it cannot silently move to a different port that the API does not allow.
+The root `npm run dev` checks whether the API and storefront are already responding, then starts only the missing service. If another program occupies port 5000 or 5173, stop that unrelated process before starting the project. The frontend uses a strict port so it cannot silently move to a different port that the API does not allow.
 
 Alternatively, start each application separately:
 
