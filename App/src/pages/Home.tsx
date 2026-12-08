@@ -1,10 +1,11 @@
+import heroPreview from '../data/hero-images.json'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePreferences } from '../contexts/PreferencesContext'
 import { fetchProducts } from '../services/productApi'
 import type { Product } from '../types/product'
 import ProductCard from '../components/ProductCard'
-import { getProductFallbackImage } from '../utils/productImage'
+import ProductImage from '../components/ProductImage'
 import './Home.css'
 
 export default function Home() {
@@ -66,7 +67,7 @@ export default function Home() {
       if (product.isActive && product.stock > 0 && !seen.has(product.category))
         seen.set(product.category, product)
     }
-    return [...seen.values()].slice(0, 3)
+    return products.length ? [...seen.values()].slice(0, 3) : heroPreview
   }, [products])
 
   const moreToExplore = useMemo(() => {
@@ -97,7 +98,7 @@ export default function Home() {
                 : 'Discover curated products, clear prices, and a simple journey from browsing to order confirmation.'}
           </p>
           <div className="home-hero__actions">
-            <Link className="button button--primary home-hero__shop-button" to="/products">
+            <Link className="shop-link" to="/products">
               <span>{ar ? 'تسوق الآن' : 'Shop now'}</span>
               <span className="home-hero__shop-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -116,14 +117,14 @@ export default function Home() {
         {heroImages.length > 0 && (
           <div className="home-hero__visual" aria-hidden="true">
             {heroImages.map((product, index) => (
-              <img
+              <ProductImage
+                priority
+                variant="card"
+                sizes="(max-width: 600px) 65vw, 300px"
                 key={product.id}
                 className={`home-hero__visual-image home-hero__visual-image--${index}`}
                 src={product.imageUrl}
                 alt=""
-                onError={(event) => {
-                  event.currentTarget.src = getProductFallbackImage(product.category)
-                }}
               />
             ))}
           </div>
@@ -145,13 +146,12 @@ export default function Home() {
                 key={tile.category}
                 to={`/products?category=${encodeURIComponent(tile.category)}`}
               >
-                <img
+                <ProductImage
+                  variant="card"
+                  sizes="(max-width: 600px) 100vw, 30vw"
                   className="category-tile__image"
                   src={tile.image}
                   alt=""
-                  onError={(event) => {
-                    event.currentTarget.src = getProductFallbackImage(tile.category)
-                  }}
                 />
                 <div className="category-tile__scrim" />
                 <div className="category-tile__text">
@@ -183,7 +183,7 @@ export default function Home() {
               ? 'أسعار الكتالوج الحالية والعروض المتاحة، في مكان واحد.'
               : 'Current catalog prices and available offers, all in one place.'}
           </p>
-          <Link className="button button--primary" to="/products?discounted=true">
+          <Link className="shop-link" to="/products?discounted=true">
             {ar ? 'تسوق العروض' : 'Shop the deals'}
           </Link>
         </article>

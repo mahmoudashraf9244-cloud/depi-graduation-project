@@ -33,3 +33,14 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 6px 16px rgba(0, 0, 0, 0.45), 0 24px 48px rgba(0, 0, 0, 0.45);
 }
+
+:root {
+  --secondary: #1b817d;
+  --secondary-text: #146661;
+  --secondary-tint: #e6f2ef;
+}
+:root[data-theme='dark'] {
+  --secondary: #64c9c3;
+  --secondary-text: #8eddd4;
+  --secondary-tint: #142f32;
+}

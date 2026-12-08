@@ -12,7 +12,7 @@ function Products() {
   const [products, setProducts] = useState<Product[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
-  const [query, setQuery] = useState('')
+  const query = searchParams.get('q') ?? ''
   // preselects the category when arriving from a homepage "shop by category" tile link
   const category = searchParams.get('category') ?? 'All'
   const [inStockOnly, setInStockOnly] = useState(false)
@@ -51,11 +51,7 @@ function Products() {
       <header>
         <p>{ar ? 'كتالوج Nova Space' : 'Nova Space catalog'}</p>
         <h1>{ar ? 'المنتجات' : 'Products'}</h1>
-        <p>
-          {ar
-            ? 'تصفح المنتجات المتاحة والمخزون الحالي.'
-            : 'Browse the available products and their current stock.'}
-        </p>
+        <p>{ar ? 'تصفح المنتجات المتاحة والمخزون الحالي.' : 'Explore the collection.'}</p>
       </header>
 
       {!isLoading && !error && products.length > 0 && (
@@ -64,7 +60,11 @@ function Products() {
             {ar ? 'البحث عن المنتجات' : 'Search products'}
             <input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                const next = new URLSearchParams(searchParams)
+                next.set('q', event.target.value)
+                setSearchParams(next, { replace: true })
+              }}
               placeholder={ar ? 'ابحث بالاسم' : 'Search by name'}
             />
           </label>
@@ -106,8 +106,8 @@ function Products() {
       )}
       {!isLoading && !error && visibleProducts.length > 0 && (
         <section className="product-grid" aria-label="Product list">
-          {visibleProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {visibleProducts.map((product, index) => (
+            <ProductCard key={product.id} product={product} priority={index < 4} />
           ))}
         </section>
       )}

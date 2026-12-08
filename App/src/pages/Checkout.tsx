@@ -1,3 +1,6 @@
+import ProductImage from '../components/ProductImage'
+import { useAuth } from '../contexts/AuthContext'
+import { Navigate } from 'react-router-dom'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../contexts/CartContext'
@@ -9,6 +12,7 @@ import { saveGuestReceipt } from '../services/customerOrders'
 export default function Checkout() {
   const navigate = useNavigate()
   const { items, total, clearCart, syncProducts } = useCart()
+  const { user } = useAuth()
   const { language } = usePreferences()
   const ar = language === 'ar'
   const [error, setError] = useState('')
@@ -21,7 +25,7 @@ export default function Checkout() {
   )
 
   useEffect(() => {
-    if (!initialItems.current.length) return
+    if (user?.role === 'admin' || !initialItems.current.length) return
     let active = true
     fetchProducts()
       .then((products) => {
@@ -53,7 +57,7 @@ export default function Checkout() {
     return () => {
       active = false
     }
-  }, [syncProducts, ar])
+  }, [syncProducts, ar, user?.role])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -111,6 +115,7 @@ export default function Checkout() {
     }
   }
 
+  if (user?.role === 'admin') return <Navigate to="/" replace />
   if (!items.length) {
     return (
       <main className="state-page">
@@ -191,7 +196,7 @@ export default function Checkout() {
         <ul className="checkout-summary__items">
           {items.map(({ product, quantity }) => (
             <li key={product.id}>
-              <img src={product.imageUrl} alt="" />
+              <ProductImage src={product.imageUrl} alt="" sizes="100px" />
               <div>
                 <span>{product.name}</span>
                 <small>

@@ -920,3 +920,13 @@ a:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+.admin-order-final-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 22rem;
+}
+.admin-order-final-status small {
+  color: var(--muted);
+}

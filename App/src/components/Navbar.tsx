@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../contexts/CartContext'
 import { useAuth } from '../contexts/AuthContext'
 import { usePreferences } from '../contexts/PreferencesContext'
@@ -9,12 +10,21 @@ export default function Navbar() {
   const { user, logout } = useAuth()
   const { language, theme, toggleLanguage, toggleTheme } = usePreferences()
   const ar = language === 'ar'
+  const navigate = useNavigate()
+  const [search, setSearch] = useState('')
+  const isAdmin = user?.role === 'admin'
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    navigate(`/products?q=${encodeURIComponent(search.trim())}`)
+  }
   return (
     <header className="site-header">
       <div className="site-header__inner">
         <NavLink className="brand" to="/">
           <img className="brand__logo" src="/nova-space-logo.svg" alt="" aria-hidden="true" />
-          <span>Nova Space</span>
+          <span className="brand__wordmark">
+            Nova <span>Space</span>
+          </span>
         </NavLink>
         <div className="nav-groups">
           <nav className="nav-group" aria-label="Store navigation">
@@ -31,24 +41,42 @@ export default function Navbar() {
             </nav>
           )}
         </div>
+        {!isAdmin && (
+          <form className="nav-search" role="search" onSubmit={submitSearch}>
+            <input
+              aria-label={ar ? '?ابحث عن المنتجات' : 'Search products'}
+              placeholder={ar ? '?ابحث عن المنتجات' : 'Search products'}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <button type="submit" aria-label={ar ? 'بحث' : 'Search'}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+            </button>
+          </form>
+        )}
         <div className="nav-actions">
-          <NavLink
-            className="cart-link nav-link position-relative"
-            to="/cart"
-            aria-label={ar ? `السلة، ${itemCount} منتجات` : `Cart, ${itemCount} items`}
-          >
-            <svg className="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20 8H6" />
-              <circle cx="10" cy="19" r="1.2" />
-              <circle cx="17" cy="19" r="1.2" />
-            </svg>
-            <span>{ar ? 'السلة' : 'Cart'}</span>
-            {itemCount > 0 && (
-              <span className="cart-badge badge rounded-pill" aria-hidden="true">
-                {itemCount}
-              </span>
-            )}
-          </NavLink>
+          {!isAdmin && (
+            <NavLink
+              className="cart-link nav-link position-relative"
+              to="/cart"
+              aria-label={ar ? `السلة، ${itemCount} منتجات` : `Cart, ${itemCount} items`}
+            >
+              <svg className="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20 8H6" />
+                <circle cx="10" cy="19" r="1.2" />
+                <circle cx="17" cy="19" r="1.2" />
+              </svg>
+              <span>{ar ? 'السلة' : 'Cart'}</span>
+              {itemCount > 0 && (
+                <span className="cart-badge badge rounded-pill" aria-hidden="true">
+                  {itemCount}
+                </span>
+              )}
+            </NavLink>
+          )}
           <span className="nav-divider" aria-hidden="true" />
           <button className="nav-button" type="button" onClick={toggleLanguage}>
             {ar ? 'EN' : 'عربي'}

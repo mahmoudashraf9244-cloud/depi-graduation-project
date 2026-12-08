@@ -9,7 +9,6 @@ export default function Footer() {
   const { language } = usePreferences()
   const { user } = useAuth()
   const ar = language === 'ar'
-  // no real social accounts exist yet, so this footer doesn't pretend to link to any;
   // the old "Secure stock updates" dead-looking link was turned into an honest highlight list instead
   return (
     <footer className="site-footer">

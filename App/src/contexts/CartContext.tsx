@@ -1,3 +1,4 @@
+import { useAuth } from './AuthContext'
 import {
   createContext,
   useContext,
@@ -36,6 +37,8 @@ function readStoredCart(): CartLine[] {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  const isAdmin = user?.role === 'admin'
   const [items, setItems] = useState<CartLine[]>(readStoredCart)
   const syncProducts = useCallback((products: Product[]) => {
     const byId = new Map(products.map((product) => [product.id, product]))
@@ -63,7 +66,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // never let the cart hold more units than the product actually has in stock
       addItem: (product: Product, quantity = 1) =>
         setItems((current) => {
-          if (!product.isActive || !Number.isInteger(quantity) || quantity <= 0) return current
+          if (isAdmin || !product.isActive || !Number.isInteger(quantity) || quantity <= 0)
+            return current
           const existing = current.find((item) => item.product.id === product.id)
           if (existing)
             return current.map((item) =>
@@ -88,7 +92,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }),
       clearCart: () => setItems([]),
     }),
-    [items, syncProducts],
+    [items, syncProducts, isAdmin],
   )
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

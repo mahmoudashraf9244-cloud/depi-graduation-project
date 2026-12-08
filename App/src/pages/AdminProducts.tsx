@@ -1,3 +1,4 @@
+import ProductImage from '../components/ProductImage'
 import { Link } from 'react-router-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { usePreferences } from '../contexts/PreferencesContext'
@@ -118,9 +119,7 @@ export default function AdminProducts() {
       stock: product.stock,
       isActive: product.isActive,
     })
-    requestAnimationFrame(() =>
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-    )
+    formRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
   }
 
   // the backend requires a unique product id on creation (not auto-generated) — slugify it from the
@@ -284,6 +283,7 @@ export default function AdminProducts() {
               onClick={() => {
                 setEditingId(null)
                 setForm(empty)
+                setIdTouched(false)
               }}
             >
               {t.cancel}
@@ -304,13 +304,11 @@ export default function AdminProducts() {
       <section className="admin-product-grid" aria-label="Admin products">
         {visibleProducts.map((product) => (
           <article className="admin-product-card" key={product.id}>
-            <img
+            <ProductImage
               className="product-card__image"
               src={product.imageUrl}
               alt={product.name}
-              onError={(event) => {
-                event.currentTarget.src = '/product-placeholder.svg'
-              }}
+              sizes="(max-width:600px) 100vw, 30vw"
             />
             <div className="admin-product-card__body">
               <p className="product-card__category">{product.category}</p>

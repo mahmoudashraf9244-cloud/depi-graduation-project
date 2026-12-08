@@ -6,6 +6,10 @@ import { Product } from '../models/Product.js'
 import { calculateOrderTotal, validateOrderQuantity } from '../services/orderRules.js'
 
 export async function createOrder(request: AuthenticatedRequest, response: Response) {
+  if (request.user?.role === 'admin') {
+    response.status(403).json({ message: 'Use a customer account to place an order.' })
+    return
+  }
   const { items, shippingAddress } = request.body as {
     items?: Array<{ productId: string; quantity: number; expectedUnitPrice?: number }>
     shippingAddress?: Record<string, string>

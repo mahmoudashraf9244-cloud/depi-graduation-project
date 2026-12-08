@@ -1,3 +1,6 @@
+import ProductImage from '../components/ProductImage'
+import { useAuth } from '../contexts/AuthContext'
+import { Navigate } from 'react-router-dom'
 import { Link } from 'react-router-dom'
 import { useCart } from '../contexts/CartContext'
 import Button from '../components/Button'
@@ -5,8 +8,10 @@ import { usePreferences } from '../contexts/PreferencesContext'
 
 function Cart() {
   const { items, total, removeItem, updateQuantity } = useCart()
+  const { user } = useAuth()
   const { language } = usePreferences()
   const ar = language === 'ar'
+  if (user?.role === 'admin') return <Navigate to="/" replace />
   if (!items.length)
     return (
       <main>
@@ -21,7 +26,7 @@ function Cart() {
         {items.map(({ product, quantity }) => (
           <article className="cart-line" key={product.id}>
             <Link className="cart-line__image" to={`/products/${product.id}`}>
-              <img src={product.imageUrl} alt="" />
+              <ProductImage src={product.imageUrl} alt="" sizes="100px" />
             </Link>
             <div>
               <Link className="cart-line__name" to={`/products/${product.id}`}>

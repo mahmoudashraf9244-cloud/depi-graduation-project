@@ -108,25 +108,37 @@ export default function AdminOrders() {
                   <span className="order-id" title={order.id}>
                     {t.reference} {orderReference(order.id)}
                   </span>
-                  <label>
-                    {t.status}
-                    <select
-                      disabled={savingId === order.id || !nextStatuses[order.status]?.length}
-                      value={order.status}
-                      onChange={(event) => changeStatus(order.id, event.target.value)}
-                    >
-                      {statuses
-                        .filter(
-                          (status) =>
-                            status === order.status || nextStatuses[order.status]?.includes(status),
-                        )
-                        .map((status) => (
-                          <option key={status} value={status}>
-                            {statusLabels[status]}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
+                  {!nextStatuses[order.status]?.length ? (
+                    <div className="admin-order-final-status">
+                      <strong>{statusLabels[order.status]}</strong>
+                      <small>
+                        {ar
+                          ? 'هذا الطلب مغلق، ولا يمكن تغيير حالته.'
+                          : 'This order is closed. Its status cannot be changed.'}
+                      </small>
+                    </div>
+                  ) : (
+                    <label>
+                      {t.status}
+                      <select
+                        disabled={savingId === order.id || !nextStatuses[order.status]?.length}
+                        value={order.status}
+                        onChange={(event) => changeStatus(order.id, event.target.value)}
+                      >
+                        {statuses
+                          .filter(
+                            (status) =>
+                              status === order.status ||
+                              nextStatuses[order.status]?.includes(status),
+                          )
+                          .map((status) => (
+                            <option key={status} value={status}>
+                              {statusLabels[status]}
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                  )}
                 </div>
                 <details className="admin-order-details">
                   <summary>{ar ? 'تفاصيل الطلب والشحن' : 'Order and shipping details'}</summary>

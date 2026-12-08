@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import type { Product } from '../types/product'
 import { fetchProduct } from '../services/productApi'
 import { useCart } from '../contexts/CartContext'
-import { getProductFallbackImage } from '../utils/productImage'
+import ProductImage from '../components/ProductImage'
+import { useAuth } from '../contexts/AuthContext'
 import Button from '../components/Button'
 import { usePreferences } from '../contexts/PreferencesContext'
 import { parseProductDescription, productHeading } from '../utils/productDescription'
@@ -20,6 +21,7 @@ function ProductContent({ productId }: { productId?: string }) {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState(false)
   const { addItem, items } = useCart()
+  const { user } = useAuth()
   const { language } = usePreferences()
   const ar = language === 'ar'
   const [quantity, setQuantity] = useState(1)
@@ -83,16 +85,12 @@ function ProductContent({ productId }: { productId?: string }) {
       </nav>
       <div className="product-showcase">
         <figure className="product-gallery">
-          <img
+          <ProductImage
             src={product.imageUrl}
             alt={product.name}
-            loading="eager"
-            decoding="async"
-            onError={(event) => {
-              const image = event.currentTarget
-              const fallback = getProductFallbackImage(product.category)
-              image.src = image.src.endsWith(fallback) ? '/product-placeholder.svg' : fallback
-            }}
+            variant="detail"
+            priority
+            sizes="(max-width:760px) 100vw, 600px"
           />
         </figure>
         <div className="product-purchase">
@@ -177,62 +175,68 @@ function ProductContent({ productId }: { productId?: string }) {
               </dl>
             </section>
           )}
-          <div className="product-buy">
-            <div
-              className="product-buy__quantity"
-              role="group"
-              aria-label={ar ? 'الكمية' : 'Quantity'}
-            >
-              <button
-                type="button"
-                aria-label={ar ? 'إنقاص الكمية' : 'Decrease quantity'}
-                disabled={selectedQuantity <= 1 || remaining === 0}
-                onClick={() => setQuantity(selectedQuantity - 1)}
+          {user?.role === 'admin' ? (
+            <Link className="button" to="/admin/products">
+              Manage products
+            </Link>
+          ) : (
+            <div className="product-buy">
+              <div
+                className="product-buy__quantity"
+                role="group"
+                aria-label={ar ? 'الكمية' : 'Quantity'}
               >
-                −
-              </button>
-              <output aria-live="polite">{formatPriceNumber(selectedQuantity, language)}</output>
-              <button
+                <button
+                  type="button"
+                  aria-label={ar ? 'إنقاص الكمية' : 'Decrease quantity'}
+                  disabled={selectedQuantity <= 1 || remaining === 0}
+                  onClick={() => setQuantity(selectedQuantity - 1)}
+                >
+                  −
+                </button>
+                <output aria-live="polite">{formatPriceNumber(selectedQuantity, language)}</output>
+                <button
+                  type="button"
+                  aria-label={ar ? 'زيادة الكمية' : 'Increase quantity'}
+                  disabled={selectedQuantity >= remaining}
+                  onClick={() => setQuantity(selectedQuantity + 1)}
+                >
+                  +
+                </button>
+              </div>
+              <Button
+                className="product-buy__button"
                 type="button"
-                aria-label={ar ? 'زيادة الكمية' : 'Increase quantity'}
-                disabled={selectedQuantity >= remaining}
-                onClick={() => setQuantity(selectedQuantity + 1)}
+                disabled={remaining === 0 || !product.isActive}
+                onClick={() => {
+                  addItem(product, selectedQuantity)
+                  setAdded(true)
+                  setQuantity(1)
+                }}
               >
-                +
-              </button>
-            </div>
-            <Button
-              className="product-buy__button"
-              type="button"
-              disabled={remaining === 0 || !product.isActive}
-              onClick={() => {
-                addItem(product, selectedQuantity)
-                setAdded(true)
-                setQuantity(1)
-              }}
-            >
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20 8H6M10 19h.01M17 19h.01"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {product.stock <= 0
-                ? ar
-                  ? 'غير متاح'
-                  : 'Out of stock'
-                : remaining === 0
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20 8H6M10 19h.01M17 19h.01"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {product.stock <= 0
                   ? ar
-                    ? 'وصلت لأقصى كمية متاحة'
-                    : 'Max available quantity in cart'
-                  : ar
-                    ? 'أضف إلى السلة'
-                    : 'Add to cart'}
-            </Button>
-          </div>
+                    ? 'غير متاح'
+                    : 'Out of stock'
+                  : remaining === 0
+                    ? ar
+                      ? 'وصلت لأقصى كمية متاحة'
+                      : 'Max available quantity in cart'
+                    : ar
+                      ? 'أضف إلى السلة'
+                      : 'Add to cart'}
+              </Button>
+            </div>
+          )}
           <div className="product-cart-feedback" role="status">
             {added && (
               <>

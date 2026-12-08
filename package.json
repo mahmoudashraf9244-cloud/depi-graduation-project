@@ -2,6 +2,7 @@
   "name": "nova-space-tooling",
   "private": true,
   "scripts": {
+    "assets:cache": "node --env-file=Server/.env scripts/cache-product-assets.mjs",
     "dev": "concurrently --kill-others-on-fail --names api,web \"npm run dev:api\" \"npm run dev:web\"",
     "dev:api": "npm --prefix Server run dev",
     "dev:web": "npm --prefix App run dev",
@@ -13,6 +14,7 @@
   },
   "devDependencies": {
     "concurrently": "10.1.0",
-    "prettier": "3.10.2"
+    "prettier": "3.10.2",
+    "sharp": "0.35.6"
   }
 }

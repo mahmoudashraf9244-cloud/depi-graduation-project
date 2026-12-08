@@ -20,7 +20,7 @@ export default function Login() {
         password: String(form.get('password')),
       })
       setSession(data.token, data.user)
-      navigate('/products')
+      navigate(data.user.role === 'admin' ? '/' : '/products')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to login')
     }

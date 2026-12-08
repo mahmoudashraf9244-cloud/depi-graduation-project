@@ -1,15 +1,20 @@
-const categoryImages: Record<string, string> = {
-  Electronics: 'https://ecommerce.routemisr.com/Route-Academy-categories/1681511121316.png',
-  Audio: 'https://ecommerce.routemisr.com/Route-Academy-products/1678303231249-cover.jpeg',
-  Gaming: 'https://ecommerce.routemisr.com/Route-Academy-products/1678303526206-cover.jpeg',
-  Accessories: 'https://ecommerce.routemisr.com/Route-Academy-products/1678303526206-cover.jpeg',
-  Phones: 'https://ecommerce.routemisr.com/Route-Academy-categories/1681511121316.png',
-  Computers: 'https://ecommerce.routemisr.com/Route-Academy-categories/1681511121316.png',
+import imageManifest from '../data/product-images.json' with { type: 'json' }
+
+type CachedImage = { card: string; detail: string; cardWidth: number; detailWidth: number }
+const images = imageManifest as Record<string, CachedImage>
+
+export function resolveProductImage(url: string, variant: 'card' | 'detail' = 'card') {
+  const image = images[url]
+  if (image)
+    return {
+      src: image[variant],
+      srcSet: `${image.card} ${image.cardWidth}w, ${image.detail} ${image.detailWidth}w`,
+    }
+  const safe = /^https?:\/\//i.test(url) || /^\/(?!\/)/.test(url)
+  return { src: safe ? url : '/product-placeholder.svg', srcSet: undefined }
 }
 
-export function getProductFallbackImage(category: string) {
-  return (
-    categoryImages[category] ??
-    'https://ecommerce.routemisr.com/Route-Academy-categories/1681511121316.png'
-  )
+export function getProductFallbackImage(_category?: string) {
+  void _category
+  return '/product-placeholder.svg'
 }
