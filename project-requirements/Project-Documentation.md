@@ -140,10 +140,9 @@ App/                         React storefront, assets, and frontend tests
 Server/                      Express API, models, controllers, scripts, tests
 scripts/                     Root dev launcher, asset preparation, launcher tests
 project-requirements/        Brief, design references, diagrams, presentation
-discussion-prep/              Separate oral-exam study guide
 .github/workflows/            Continuous integration
 ```
-The project brief, database/design references, and implementation deliverables are kept together under `project-requirements`. Personal study material is in a separate top-level directory.
+The project brief, database/design references, and implementation deliverables are kept together under `project-requirements`.
 
 ## 11. Verification record
 The current repository checks have passed locally: Prettier format check, frontend ESLint, 18 automated tests (2 launcher, 6 frontend, 10 backend/service), and production builds for frontend and server. GitHub Actions is configured for Node 22 and 24. This is a point-in-time verification record; run the commands again after changes.
@@ -173,14 +172,14 @@ The accompanying presentation is divided into six consecutive sections and is de
 
 | Section | Slides | Scope |
 |---|---|---|
-| 1 — Team leader | 1–6 | Project and problem statement, frontend/API communication, architecture, and a short backend overview including the transactional checkout |
-| 2 — Storefront | 7–8 | Home, catalog, search and filters, product details |
-| 3 — Cart, checkout, orders | 9–10 | Cart persistence, sign-in, checkout re-verification, guest ordering, receipt |
-| 4 — Admin workspace | 11–12 | Dashboard, product management, order management |
-| 5 — Design and experience | 13–14 | Colour tokens, themes, bilingual/RTL, responsive layout, image performance, accessibility |
-| 6 — Quality, run, demo | 15–18 | Tests, CI, configuration and run steps, demo path, close |
+| 1 — Team leader | 1–7 | Full-project roadmap slide, project and problem statement, frontend/API communication, architecture, and a short backend overview including the transactional checkout |
+| 2 — Storefront | 8–9 | Home, catalog, search and filters, product details |
+| 3 — Cart, checkout, orders | 10–11 | Cart persistence, sign-in, checkout re-verification, guest ordering, receipt |
+| 4 — Admin workspace | 12–13 | Dashboard, product management, order management |
+| 5 — Design and experience | 14–15 | Colour tokens, themes, bilingual/RTL, responsive layout, image performance, accessibility |
+| 6 — Quality, run, demo | 16–19 | Tests, CI, configuration and run steps, demo path, close |
 
-Each slide carries Arabic speaker notes. Expected discussion questions and answers live in the separate study guide under `discussion-prep/`, one file per speaker.
+Each slide carries Arabic speaker notes describing what the owning presenter should say.
 
 ## 15. Implementation references
 - Frontend route map: App/src/App.tsx
