@@ -44,8 +44,8 @@ export default function Navbar() {
         {!isAdmin && (
           <form className="nav-search" role="search" onSubmit={submitSearch}>
             <input
-              aria-label={ar ? '?ابحث عن المنتجات' : 'Search products'}
-              placeholder={ar ? '?ابحث عن المنتجات' : 'Search products'}
+              aria-label={ar ? 'ابحث عن المنتجات' : 'Search products'}
+              placeholder={ar ? 'ابحث عن المنتجات' : 'Search products'}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
