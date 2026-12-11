@@ -23,3 +23,6 @@ qa-audit/
 
 # Large local media (demo recordings are shared outside the repository)
 *.mp4
+
+# Local upload bundle (published documents live in project-requirements)
+/ملف التسليم/

@@ -36,7 +36,7 @@ The frontend is a single-page React application using React Router. Route compon
 
 `Customer/Admin browser → React + TypeScript → Express REST API → Mongoose → MongoDB`
 
-Product images are served from `App/public/products`; `App/src/data/product-images.json` maps recognized source URLs to local optimized card/detail variants. The UI uses a local placeholder for unrecognized or unsafe image paths.
+Product images are served from `App/public/products`; `App/src/data/product-images.json` maps recognized source URLs to local optimized card/detail variants. Known source images resolve to local variants. Safe unknown URLs can load directly; unsafe paths and failed loads use a local placeholder.
 
 ### Main routes
 | Route | Purpose |
@@ -45,7 +45,7 @@ Product images are served from `App/public/products`; `App/src/data/product-imag
 | `/products` | Catalog and product search |
 | `/products/:productId` | Product details |
 | `/cart`, `/checkout` | Cart and order submission |
-| `/orders/:orderId` | Protected order receipt |
+| `/orders/:orderId` | Owner/admin receipt, or session-local guest receipt |
 | `/login`, `/register` | Account access |
 | `/admin` | Admin dashboard |
 | `/admin/products` | Product administration |

@@ -91,6 +91,10 @@ project-requirements/        Project brief, planning diagrams, and UI/UX referen
 
 The root, `App/`, and `Server/` each have a `package.json` and lockfile because they manage separate dependencies. Install each set with the commands below. The resulting `node_modules/` folders and generated `dist/` folders are local build artifacts and are ignored by Git.
 
+## Graduation deliverables
+
+The [submission documents](project-requirements/README.md) include project planning, stakeholder analysis, database design, UI/UX design, and the full presentation in PDF and PowerPoint formats. Demo recordings are shared separately through Drive.
+
 ## Run locally
 
 ### Requirements
