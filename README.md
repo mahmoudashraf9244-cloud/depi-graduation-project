@@ -27,10 +27,10 @@
 ## Project at a glance
 
 <p align="center">
-  <img src="project-requirements/Project-Infographic.png" alt="Nova Space project infographic: team, code size, screens, catalog, order lifecycle and testing" width="760" />
+  <img src="project-requirements/Nova-Space-Technical-Infographic.png" alt="Nova Space technical infographic: end-to-end order and stock workflow, problem and solution, architecture and tech stack, verified project metrics, development status and next milestones" width="100%" />
 </p>
 
-<p align="center"><sub>Also available as <a href="project-requirements/Project-Infographic.pdf">a printable PDF</a>.</sub></p>
+<p align="center"><sub>One-page technical overview — also available as <a href="project-requirements/Nova-Space-Technical-Infographic.pdf">a printable PDF</a>.</sub></p>
 
 ## What it does
 
